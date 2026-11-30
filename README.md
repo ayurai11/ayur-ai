@@ -17,7 +17,7 @@ A student prototype that searches a small collection of classical Ayurveda refer
 
 ## Current limits
 
-- Entries are **not yet verified** by an expert.
+- Entries are source linked; **expert review is pending**.
 - Search is keyword based. Conditions, formulations and research papers are future scope.
 - The filter on AI text is basic, and AI text can still be wrong.
 - Rasa, Guna, Virya, Vipaka and the plain-language notes were prepared with AI help.

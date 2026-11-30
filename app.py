@@ -21,7 +21,7 @@ except ImportError:
 import gradio as gr
 
 MODEL_NAME = "bharatgenai/AyurParam"
-NOT_FOUND = "**No evidence found** in the verified collection for this search."
+NOT_FOUND = "**No evidence found** in this collection for this search."
 DISCLAIMER = (
     "For study and research only. Not for diagnosis, treatment or dosage. "
     "Consult a qualified Vaidya."
@@ -72,7 +72,7 @@ def safe(value):
 
 def card(record):
     checked = record.get("checked_by")
-    status = f"Checked by {safe(checked)}" if checked else "NOT VERIFIED"
+    status = f"Checked by {safe(checked)}" if checked else "Source linked · Expert review pending"
     reference = ", ".join(
         safe(record.get(k)) for k in ("book", "sthana", "chapter", "shloka_number")
     )
@@ -280,7 +280,7 @@ def guess_dravya(question):
 
 
 def short_card(record):
-    status = f"Checked by {safe(record['checked_by'])}" if record.get("checked_by") else "NOT VERIFIED"
+    status = f"Checked by {safe(record['checked_by'])}" if record.get("checked_by") else "Source linked · Expert review pending"
     return (
         f"**{safe(record['dravya'])}** `{record['id']}`: {safe(record.get('book'))}, "
         f"{safe(record.get('sthana'))} {safe(record.get('chapter'))}/"
@@ -345,7 +345,7 @@ def reference_of(record):
 
 def card_html(record):
     checked = record.get("checked_by")
-    status = f"✅ Checked by {html.escape(checked)}" if checked else "NOT VERIFIED"
+    status = f"✅ Checked by {html.escape(checked)}" if checked else "Source linked · Expert review pending"
     shloka = html.escape(record.get("sanskrit", "")).replace("\n", "<br>")
     link = SOURCE_LINKS.get(record.get("book"))
     source = f"<p><a href='{link}' target='_blank' rel='noopener'>Open source page ↗</a></p>" if link else ""
@@ -391,7 +391,7 @@ def passages_html(records):
 def run_search(query):
     records = search(query)
     if not records:
-        return "<p><b>No evidence found</b> in the collection for this search.</p>", ""
+        return "<p><b>No evidence found</b> in this collection for this search.</p>", ""
     return passages_html(records), comparison(records)
 
 
@@ -417,7 +417,7 @@ def profile_html(name):
         f"<div class='pill'><small>{label}</small><b>{html.escape(best.get(key) or 'Not recorded')}</b></div>"
         for label, key in (("Rasa", "rasa"), ("Guna", "guna"), ("Virya", "virya"), ("Vipaka", "vipaka"))
     )
-    status = "Checked by " + html.escape(best["checked_by"]) if best.get("checked_by") else "NOT VERIFIED"
+    status = "Checked by " + html.escape(best["checked_by"]) if best.get("checked_by") else "Source linked · Expert review pending"
     return (
         f"<div class='profile'><h2>{html.escape(name)} <span>{sanskrit}</span></h2>"
         f"<p><i>{botanical}</i> · {common} · {family}<br><small>Botanical identity: to be confirmed "
